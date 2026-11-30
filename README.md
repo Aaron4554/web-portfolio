@@ -7,10 +7,15 @@ Domain: ajrtech.dev - Cloudflare
 |- db  # PostgreSQL Database
 |- frontend # React
 |- middleware # Python FastAPI for frontend <-> db
+|- assets # Readme assets
 
 ## CICD
 Github runner:
 On push. Runner pulls code, cd's to the deployment path, pulls down changes, npm install, npm run dev -- --host
+
+## Toplogies
+Basic Topolgy\
+![Basic topology](./assets/basic_topology.png)
 
 ## Learning notes
 WSL2 was preventing the site from being reachable. (likely due to firewalls)
@@ -19,4 +24,3 @@ WSL2 was preventing the site from being reachable. (likely due to firewalls)
 In no particular order
 1. When user clicks a link (LinkedIn, Github, Email, Github), collect UID from header, send get request to a middleware API (inside /web-portfolio/middleware) that then sends a get request to a backend (inside /web-portfolio/backend) backend is going to be a postgreSQL database
 2. Make staging.ajrtech.dev exclusivly available if VPN enabled back to home server.
-3. Write a logical topology to put in this readme
