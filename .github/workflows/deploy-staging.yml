@@ -42,7 +42,7 @@ jobs:
           bash ${{ env.DEPLOY_PATH }}/db/migrate.sh "${{ env.DB_NAME }}"
 
       # Start middleware
-      - name: Start service if not started
+      - name: Restart API if not started
         run: |
           set -euo pipefail
           if ! systemctl is-active --quiet dev-portfolio-api; then
