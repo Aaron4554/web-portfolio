@@ -41,6 +41,14 @@ jobs:
           set -euo pipefail
           bash ${{ env.DEPLOY_PATH }}/db/migrate.sh "${{ env.DB_NAME }}"
 
+      # Start middleware
+      - name: Start service if not started
+        run: |
+          set -euo pipefail
+          if ! systemctl is-active --quiet prod-portfolio-api; then
+            echo "Replace me later with sudo systemctl restart prod-portfolio-api" # add sudo systemctl restart dev-portfolio-api and prod-portfolio-api
+          fi
+
       # Start building frontend
       - name: update npm
         run: |
