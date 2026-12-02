@@ -11,6 +11,7 @@ On push. Runner pulls code, cd's to the deployment path, pulls down changes, npm
 1. In mobile view, header should close on scroll.
 2. Add a 'click' event to tiles. mouseDown event - Raise tile stright up. mouseUp event - Drop tile, *waves wow*.
 3. For tiles with links. mouseDown event - Raise tile straight up. mouseUp event - turn tile (lightmode: white; darkmode: grey) and expand to fill screen. Then open link in same page.
+4. Fetch API's
 
 ## Learning notes
 WSL's firewall blocks the ports I use, making sites (or containers I run) non-existant.\
