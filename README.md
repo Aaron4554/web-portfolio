@@ -26,3 +26,5 @@ In no particular order
 2. Make staging.ajrtech.dev exclusivly available if VPN enabled back to home server.
 3. Make deploy workflows start middleware
 4. Containerize the site. :)
+3. Make deploy workflows start middleware
+4. Containerize the site. :)
