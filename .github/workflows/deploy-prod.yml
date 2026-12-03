@@ -48,6 +48,7 @@ jobs:
           set -euo pipefail
           if ! systemctl is-active --quiet prod-portfolio-api; then
             sudo systemctl restart prod-portfolio-api.service
+
           fi
 
       - name: Move API
