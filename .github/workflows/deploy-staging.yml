@@ -52,8 +52,8 @@ jobs:
 
       - name: Move API
         run: |
-          if rsync -rci --delete ${{ env.DEPLOY_PATH}}/middleware/ ${{ env.API_ROOT}}/staging/ | grep -q .; then
-          systemctl restart dev-portfolio-api.service
+          if sudo rsync -rci --delete ${{ env.DEPLOY_PATH}}/middleware/ ${{ env.API_ROOT}}/staging/ | grep -q .; then
+          sudo systemctl restart dev-portfolio-api.service
           fi
 
 
