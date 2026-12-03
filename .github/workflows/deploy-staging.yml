@@ -52,7 +52,7 @@ jobs:
 
       - name: Move API
         run: |
-          changes=$(sudo rsync -rci --delete --exclude=.venv ${{ env.DEPLOY_PATH}}/middleware/ ${{ env.API_ROOT}}/staging/)
+          changes=$(sudo rsync -rci --delete --exclude=.venv --exclude=.env ${{ env.DEPLOY_PATH}}/middleware/ ${{ env.API_ROOT}}/staging/)
 
           if [[ -n "$changes" ]]; then
             echo "Restarting API service"
