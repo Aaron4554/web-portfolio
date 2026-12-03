@@ -58,8 +58,10 @@ async def lifespan(app: FastAPI):
         },
         min_size=1,
         max_size=5,
-        open=True,
+        open=False,
     )
+
+    await pool.open()
     await pool.wait()
 
     app.state.pool = pool
