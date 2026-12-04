@@ -11,7 +11,7 @@ permissions:
 env:
   BRANCH: main
   DEPLOY_PATH: /home/web-portfolio-production
-  API_ROOT: /opt/portfolio/API
+  API_ROOT: /opt/portfolio/API/production
   WEB_ROOT: /var/www/portfolio
   DB_NAME: prod_db
   POSTGRES_NAME: postgres  # if name changes, update sudoers rule
@@ -48,14 +48,19 @@ jobs:
           set -euo pipefail
           if ! systemctl is-active --quiet prod-portfolio-api; then
             sudo systemctl restart prod-portfolio-api.service
-
           fi
 
       - name: Move API
         run: |
-          changes=$(sudo rsync -rci --delete --exclude=.venv --exclude=.env ${{ env.DEPLOY_PATH}}/middleware/ ${{ env.API_ROOT}}/production/)
+          changes=$(sudo rsync -rci --delete --exclude=.venv --exclude=.env ${{ env.DEPLOY_PATH}}/middleware/ ${{ env.API_ROOT}}/)
 
           if [[ -n "$changes" ]]; then
+
+            if [[ $changes == *requirements.txt* ]]; then
+              echo "Installing new requirements"
+              ${{ env.API_ROOT }}/.venv/bin/python -m pip install -r ${{ env.API_ROOT }}/requirements.txt
+            fi
+
             echo "Restarting API service"
             sudo systemctl restart prod-portfolio-api.service
           fi
@@ -70,7 +75,6 @@ jobs:
             npm ci --prefer-offline --no-audit --no-fund
             sha256sum package-lock.json > node_modules/.lock.sha256
           fi
-
 
       - name: Build Frontend
         run: |

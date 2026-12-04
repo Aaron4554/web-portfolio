@@ -11,7 +11,7 @@ permissions:
 env:
   BRANCH: development
   DEPLOY_PATH: /home/web-portfolio-staging
-  API_ROOT: /opt/portfolio/API
+  API_ROOT: /opt/portfolio/API/staging
   WEB_ROOT: /var/www/staging
   DB_NAME: dev_db
   POSTGRES_NAME: postgres  # if name changes, update sudoers rule
@@ -52,9 +52,15 @@ jobs:
 
       - name: Move API
         run: |
-          changes=$(sudo rsync -rci --delete --exclude=.venv --exclude=.env ${{ env.DEPLOY_PATH}}/middleware/ ${{ env.API_ROOT}}/staging/)
+          changes=$(sudo rsync -rci --delete --exclude=.venv --exclude=.env ${{ env.DEPLOY_PATH}}/middleware/ ${{ env.API_ROOT}}/)
 
           if [[ -n "$changes" ]]; then
+
+            if [[ $changes == *requirements.txt* ]]; then
+              echo "Installing new requirements"
+              ${{ env.API_ROOT }}/.venv/bin/python -m pip install -r ${{ env.API_ROOT }}/requirements.txt
+            fi
+
             echo "Restarting API service"
             sudo systemctl restart dev-portfolio-api.service
           fi
