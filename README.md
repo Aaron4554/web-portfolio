@@ -34,5 +34,4 @@ After changing the setting to a service. use `systemctl daemon-reload`.
 In no particular order
 1. When user clicks a link (LinkedIn, Github, Email, Github), collect UID from header, send get request to a middleware API (inside /web-portfolio/middleware) that then sends a get request to a backend (inside /web-portfolio/backend) backend is going to be a postgreSQL database
 2. Make staging.ajrtech.dev exclusivly available if VPN enabled back to home server.
-3. Make deploy workflows copy middleware to /opt/portfolio/[staging|portfolio] and start API
-4. Containerize the site. :)
+3. Containerize the site. :)
