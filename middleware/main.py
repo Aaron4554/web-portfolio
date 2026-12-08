@@ -107,6 +107,24 @@ def start():
             "user": result[1],
         }
 
+    @app.get("/{category}")
+    async def list_items(
+        category: str,
+        conn: Annotated[AsyncConnection, Depends(get_db_connection)],
+    ):
+        if category not in allowed_tables:
+            raise HTTPException(
+                status_code=404, detail=f"Category '{category}' not found"
+            )
+        async with conn.cursor() as cur:
+            await cur.execute(
+                sql.SQL("SELECT link FROM {} ORDER BY id").format(
+                    sql.Identifier(category),
+                ),
+            )
+            links = await cur.fetchall()
+            return [row[0] for row in links]
+
     @app.get("/{category}/{id}")
     async def get_link(
         category: str,
