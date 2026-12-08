@@ -1,3 +1,4 @@
+from argparse import ArgumentParser
 from contextlib import asynccontextmanager
 from os import getenv
 from sys import exit
@@ -11,8 +12,11 @@ from uvicorn import run
 
 
 def main():
+    parser = ArgumentParser(description="Run the FastAPI app")
+    parser.add_argument("port", type=int, help="Port to run FastAPI on")
+    args = parser.parse_args()
     # Use uvicorn to run app when main.py runs.
-    run("main:app", host="127.0.0.1", port=8000, reload=False)
+    run("main:app", host="127.0.0.1", port=args.port, reload=False)
 
 
 # Loads environment, returns name, host, port, and passwd if successful; else raises error message
