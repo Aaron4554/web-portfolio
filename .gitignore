@@ -17,7 +17,7 @@ dist-ssr
 db/.env
 middleware/.env
 middleware/__pycache__
-middlware/.venv
+middleware/.venv
 
 # Editor directories and files
 .vscode/*
