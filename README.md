@@ -12,7 +12,7 @@ Domain: ajrtech.dev - Cloudflare
 ```
 ## CICD
 Github runner:
-On push. Runner pulls code, cd's to the deployment path, pulls down changes, npm install, npm run dev -- --host
+On push: check that db is running -> pulls latest -> Restarts API service if not running -> copies middleware to service directory -> if there were any middleware changes -> restarts the API service -> Updates npm if there are chagnes -> builds frontend with npm run build -> deploys frontend to WEB_ROOT
 
 ## Services
 ### Nginx
