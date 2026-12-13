@@ -30,6 +30,3 @@ Basic Topolgy\
 WSL2 was preventing the site from being reachable. (due to firewall)\
 After changing the setting to a service. use `systemctl daemon-reload`.
 
-## TODO
-In no particular order
-1. Make staging.ajrtech.dev exclusivly available if VPN enabled back to home server.
