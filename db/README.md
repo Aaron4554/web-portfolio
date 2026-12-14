@@ -1,5 +1,5 @@
 # Database (backend) readme
-While it would be easier to use static links, I wanted to make this site more than just a self hosted react frontend. That could have been accomplished with an API that grabs from a .json, I want some experince working with postgreSQL and SQL in general.
+While it would be easier to use static links, I wanted to make this site more than a self hosted react frontend.
 
 Backend is two PostgreSQL databases (prod | dev) holding:\
 links to: Certification verification, Github Repositories, Github Profile, and Linkedin.\
@@ -11,8 +11,7 @@ db/
   |- init/
     |- 01-roles.sh
   |- migrations/
-    |-001_init.sql
-    |-002_...sql
+    |-*.sql
   migrate.sh
   seed.sql
   docker-compose.yml
@@ -21,7 +20,7 @@ db/
 
 ## Database structure
 Domains:
-valid_link
+valid_link: ^(https://[^[:space:]]+|mailto:[^[:space:]]+|/([A-Za-z0-9._~!$&()*+,;=:@%-][^[:space:]]*)?)$
 
 certifications | projects | social_links | resume
 | Column | Data Type | Contraints | Description |
@@ -37,7 +36,29 @@ schema_migrations
 | filename | text | PRIMARY KEY | name of .sql ran |
 | applied_at | timestampz | NOT NULL | time .sql ran |
 
-## PostgreSQL accounts
+## PostgreSQL roles & permissions
 portfolio_admin - Read and write permissions\
 portfolio_ro - Read only permissions, this is what middleware will use, and the only thing the frontend/users will have access to
 
+## Runbook
+
+### Prereqs
+Docker and Docker Compose. Sudo priveleges
+
+```
+# cd into /web-portfolio/db
+cp .env.example .env
+vi .env # Edit .env and fill with actual values
+sudo docker compose up -d
+```
+
+wait until pg_isready
+`sudo docker compose exec -T postgres pg_isready -U postgres -h 127.0.0.1 -p 5432 -t 5`
+
+```
+bash migrate.sh dev_db
+bash migrate.sh prod_db
+sudo docker compose exec -T postgres psql -h 127.0.0.1 -p 5432 -U portfolio_admin -d dev_db -X -v ON_ERROR_STOP=1 < seed.sql
+sudo docker compose exec -T postgres psql -h 127.0.0.1 -p 5432 -U portfolio_admin -d prod_db -X -v ON_ERROR_STOP=1 < seed.sql
+
+```
