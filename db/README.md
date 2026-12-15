@@ -3,7 +3,7 @@ While it would be easier to use static links, I wanted to make this site more th
 
 Backend is two PostgreSQL databases (prod | dev) holding:\
 links to: Certification verification, Github Repositories, Github Profile, and Linkedin.\
-A PDF of my resume.
+A resume link table(currently unused).
 
 ## Folder structure
 ```
@@ -20,7 +20,7 @@ db/
 
 ## Database structure
 Domains:
-valid_link: ^(https://[^[:space:]]+|mailto:[^[:space:]]+|/([A-Za-z0-9._~!$&()*+,;=:@%-][^[:space:]]*)?)$
+valid_link: ^(https://[^[:space:]]+|mailto:[^[:space:]]+|/([A-Za-z0-9._~!$&()*+,;=:@%-][^[:space:]]*)?)$ and char_length(VALUE) <= 2048
 
 certifications | projects | social_links | resume
 | Column | Data Type | Constraints | Description |
@@ -38,15 +38,15 @@ schema_migrations
 
 ## PostgreSQL roles & permissions
 portfolio_admin - Read and write permissions\
-portfolio_ro - Read only permissions, this is what middleware will use, and the only thing the frontend/users will have access to
+portfolio_ro - Read only permissions, least privilege account middleware uses
 
 ## Runbook
 
 ### Prereqs
-Docker and Docker Compose. Sudo priveleges
+Docker and Docker Compose. Sudo privileges
 
 ```
-# cd into /web-portfolio/db
+# cd db
 cp .env.example .env
 vi .env # Edit .env and fill with actual values
 sudo docker compose up -d
@@ -65,9 +65,9 @@ sudo docker compose exec -T postgres psql -h 127.0.0.1 -p 5432 -U portfolio_admi
 
 ## Migrate.sh
 
-Migrate.sh applies new migrations from db/migrations/ to the databases
-Internally runs `sudo ... compose exec -T ... <database_name> ... ON_ERROR_STOP=1`
-Both databases hold a 'schema_migrations' table with the names of ran migrations, migrate.sh reads that table and only applies new migrations
+Migrate.sh applies new migrations from db/migrations/ to the databases\
+Internally runs `sudo ... compose exec -T ... <database_name> ... ON_ERROR_STOP=1`\
+Both databases hold a 'schema_migrations' table with the names of ran migrations, migrate.sh reads that table and only applies new migrations\
 
 ### Usage
 `./migrate.sh <database_name>`
