@@ -62,3 +62,13 @@ sudo docker compose exec -T postgres psql -h 127.0.0.1 -p 5432 -U portfolio_admi
 sudo docker compose exec -T postgres psql -h 127.0.0.1 -p 5432 -U portfolio_admin -d prod_db -X -v ON_ERROR_STOP=1 < seed.sql
 
 ```
+
+## Migrate.sh
+
+Migrate.sh applies new migrations from db/migrations/ to the databases
+Internally runs `sudo ... compose exec -T ... <database_name> ... ON_ERROR_STOP=1`
+Both databases hold a 'schema_migrations' table with the names of ran migrations, migrate.sh reads that table and only applies new migrations
+
+### Usage
+`./migrate.sh <database_name>`
+
