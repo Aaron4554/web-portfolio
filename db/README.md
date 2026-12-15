@@ -23,12 +23,12 @@ Domains:
 valid_link: ^(https://[^[:space:]]+|mailto:[^[:space:]]+|/([A-Za-z0-9._~!$&()*+,;=:@%-][^[:space:]]*)?)$
 
 certifications | projects | social_links | resume
-| Column | Data Type | Contraints | Description |
+| Column | Data Type | Constraints | Description |
 | --- | --- | --- | --- |
-| id | integer | PRIMARY KEY | Unique identifier |
-| name | TEXT | NOT NULL UNIQUE | name |
-| link | valid_link | NOT NULL | link to cert validation |
-| sort order | NOT NULL default 0 | sort the items |
+| id | integer (identity) | PRIMARY KEY | Unique identifier |
+| name | text | NOT NULL UNIQUE | Display name |
+| link | valid_link | NOT NULL | Link to the item |
+| sort_order | integer | NOT NULL DEFAULT 0 | Ordering within a category |
 
 schema_migrations
 | Column | Data Type | Contraints | Description |
