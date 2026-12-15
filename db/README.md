@@ -32,10 +32,10 @@ certifications | projects | social_links | resume
 | sort_order | integer | NOT NULL DEFAULT 0 | Ordering within a category |
 
 schema_migrations
-| Column | Data Type | Contraints | Description |
+| Column | Data Type | Constraints | Description |
 | --- | --- | --- | --- |
 | filename | text | PRIMARY KEY | name of .sql ran |
-| applied_at | timestampz | NOT NULL | time .sql ran |
+| applied_at | timestamptz | NOT NULL | time .sql ran |
 
 ## PostgreSQL roles & permissions
 portfolio_admin - Read and write permissions\
@@ -74,5 +74,7 @@ Both databases hold a 'schema_migrations' table with the names of ran migrations
 `./migrate.sh <database_name>`
 
 ---
+
+[db issues](https://github.com/Aaron4554/web-portfolio/issues?q=is%3Aopen+label%3Adb)
 
 [Back to README](../README.md)
