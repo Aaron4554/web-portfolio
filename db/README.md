@@ -1,5 +1,6 @@
 # Database (backend) readme
 While it would be easier to use static links, I wanted to make this site more than a self hosted react frontend.
+Link data is stored in PostgreSQL rather than a static JSON file so values are validated by the database, versioned through migrations, and exposed to the API through a least-privilege read-only role.
 
 Backend is two PostgreSQL databases (prod | dev) holding:\
 links to: Certification verification, Github Repositories, Github Profile, and Linkedin.\
