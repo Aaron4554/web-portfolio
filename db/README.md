@@ -72,3 +72,6 @@ Both databases hold a 'schema_migrations' table with the names of ran migrations
 ### Usage
 `./migrate.sh <database_name>`
 
+---
+
+[Back to README](../README.md)
