@@ -12,6 +12,9 @@ service was created in /etc/systemd/system/dev-portfolio-api.service. After maki
 returns: API is running message
 
 ### /health
+returns: "healthy"
+
+### /health/db
 returns: If not None: database: <prod_db or dev_db> && user <which user the API is using> as JSON
 if None: Runtime error "Database health check returned no results"
 
