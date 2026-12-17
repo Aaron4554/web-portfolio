@@ -1,5 +1,5 @@
-Middleware to accept post requests from frontend, validates user sessions, then sends get request to db.\
-Going to be initally written in Python; but could be a good place to try out other languages. Assembly?? :)
+# Middleware (API) readme
+FastAPI sits between the frontend and Postgres so DB creds stay server side and its public surface is small, with allowlisted and read-only access
 
 ## Settings
 API running as a service (with a service user [portfolio in webdeploy group])\
