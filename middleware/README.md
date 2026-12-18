@@ -6,6 +6,15 @@ API running as a service (with a service user [portfolio in webdeploy group])\
 middleware directory sitting in /opt/portfolio/API/[staging|portfolio]\
 service was created in /etc/systemd/system/[dev|prod]-portfolio-api.service. After making changes, run `systemctl daemon-reload`
 
+## Folder structure
+```
+middleware/
+| - .env.example
+| - README.md
+| - main.py
+| - requirements.txt
+```
+
 ## Endpoints
 
 ### /
