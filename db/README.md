@@ -46,7 +46,7 @@ portfolio_ro - Read only permissions, least privilege account middleware uses
 ### Prereqs
 Docker and Docker Compose. Sudo privileges
 
-```
+```bash
 # cd db
 cp .env.example .env
 vi .env # Edit .env and fill with actual values
@@ -56,7 +56,7 @@ sudo docker compose up -d
 wait until pg_isready
 `sudo docker compose exec -T postgres pg_isready -U postgres -h 127.0.0.1 -p 5432 -t 5`
 
-```
+```bash
 bash migrate.sh dev_db
 bash migrate.sh prod_db
 sudo docker compose exec -T postgres psql -h 127.0.0.1 -p 5432 -U portfolio_admin -d dev_db -X -v ON_ERROR_STOP=1 < seed.sql
