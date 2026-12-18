@@ -24,6 +24,36 @@ sql.Identifier wrapper for category querries\
 %s params for ids\
 Uses a read-only PostgreSQL user account\
 
+## Runbook
+
+### Prereqs
+* Reachable postgres instance
+* no existing .venv
+
+```bash
+cd middleware
+cp .env.example .env
+vi .env
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+To test if the app is working without a service &darr;
+terminal 1
+```bash
+cd middleware
+source .venv/bin/activate
+python main.py 8000
+```
+terminal 2
+
+```bash
+curl http://localhost:8000/health
+# should return {"status": "healthy"}
+curl http://localhost:8000/health/db
+# should return {"database": "<prod_db or dev_db>", "user": "portfolio_ro"}
+```
+
 ## Endpoints
 
 ### /
