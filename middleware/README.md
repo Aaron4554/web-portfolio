@@ -15,6 +15,9 @@ middleware/
 | - requirements.txt
 ```
 
+## Runtime
+API lifespan opens and closes and AsyncConnectionPool as the portfolio_ro (read-only) account with min,max of 1,5.
+
 ## Endpoints
 
 ### /
