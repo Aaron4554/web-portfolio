@@ -18,6 +18,12 @@ middleware/
 ## Runtime
 API lifespan opens and closes and AsyncConnectionPool as the portfolio_ro (read-only) account with min,max of 1,5.
 
+## Security
+A cateogry allow list\
+sql.Identifier wrapper for category querries\
+%s params for ids\
+Uses a read-only PostgreSQL user account\
+
 ## Endpoints
 
 ### /
