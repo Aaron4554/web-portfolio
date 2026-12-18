@@ -78,7 +78,7 @@ curl http://localhost:8000/health/db
 returns: JSON: {"message": "API is running"}
 
 ### /health
-returns: JSON: {"status": "healthy"
+returns: JSON: {"status": "healthy"}
 
 ### /health/db
 returns: If not None: JSON: {"database": "<prod_db or dev_db>", "user": "portfolio_ro"}
