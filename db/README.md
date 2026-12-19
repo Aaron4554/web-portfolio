@@ -24,6 +24,7 @@ Domains:
 valid_link: ^(https://[^[:space:]]+|mailto:[^[:space:]]+|/([A-Za-z0-9._~!$&()*+,;=:@%-][^[:space:]]*)?)$ and char_length(VALUE) <= 2048
 
 certifications | projects | social_links | resume
+
 | Column | Data Type | Constraints | Description |
 | --- | --- | --- | --- |
 | id | integer (identity) | PRIMARY KEY | Unique identifier |
