@@ -62,7 +62,6 @@ bash migrate.sh dev_db
 bash migrate.sh prod_db
 sudo docker compose exec -T postgres psql -h 127.0.0.1 -p 5432 -U portfolio_admin -d dev_db -X -v ON_ERROR_STOP=1 < seed.sql
 sudo docker compose exec -T postgres psql -h 127.0.0.1 -p 5432 -U portfolio_admin -d prod_db -X -v ON_ERROR_STOP=1 < seed.sql
-
 ```
 
 ## Migrate.sh
