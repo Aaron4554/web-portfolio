@@ -33,6 +33,7 @@ certifications | projects | social_links | resume
 | sort_order | integer | NOT NULL DEFAULT 0 | Ordering within a category |
 
 schema_migrations
+
 | Column | Data Type | Constraints | Description |
 | --- | --- | --- | --- |
 | filename | text | PRIMARY KEY | name of .sql ran |
